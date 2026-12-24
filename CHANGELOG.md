@@ -4,6 +4,21 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [efe7833] - 2026-12-24 10:39:00 IST
+
+- **Progression**: `b8e2fd8` --> `c50d897` --> `efe7833`
+- **Old Commit Hash**: `b8e2fd8`
+- **New Commit Hash**: `efe7833`
+- **Timestamp (IST)**: `2026-12-24 10:39:00 IST`
+- **Commit Message**: `chore(codespaces): add Flutter Web devcontainer and remove keylogger docs`
+
+### Progression Summary
+Added `.devcontainer/devcontainer.json` and `.devcontainer/setup-flutter.sh` using `mcr.microsoft.com/devcontainers/base:ubuntu` to install the latest stable Flutter SDK from official Linux release metadata.
+Configured Dart and Flutter PATH, Flutter Web (`--enable-web`), port `8080` forwarding, and VS Code Dart/Flutter extensions for browser-based Codespaces development.
+Removed keylogger execution, build, and log-inspection instructions from `PROMPT.md`, `setup/AGENTS.md`, `setup/COMMIT_COMMAND.md`, and `SKILL.md`.
+
+---
+
 ## [3e90c0c] - 2026-12-24 06:25:00 IST
 
 - **Progression**: `0bc95d4` --> `3e90c0c`
