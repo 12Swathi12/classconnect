@@ -9,6 +9,14 @@ class RoleBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Chip(label: Text(label));
+    final scheme = Theme.of(context).colorScheme;
+    return Chip(
+      label: Text(
+        label,
+        style: TextStyle(color: scheme.onPrimaryContainer, fontWeight: FontWeight.w600),
+      ),
+      backgroundColor: scheme.primaryContainer,
+      side: BorderSide.none,
+    );
   }
 }
