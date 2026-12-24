@@ -4,6 +4,21 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [80ebfd3] - 2026-12-24 12:48:00 IST
+
+- **Progression**: `8655aa7` --> `827eaf4` --> `80ebfd3`
+- **Old Commit Hash**: `8655aa7`
+- **New Commit Hash**: `80ebfd3`
+- **Timestamp (IST)**: `2026-12-24 12:48:00 IST`
+- **Commit Message**: `feat: implement ClassConnect MVP with demo data and core screens`
+
+### Progression Summary
+Implemented the ClassConnect MVP with fictional local demo data (`SeedData`), `AppState` (`ChangeNotifier` + `AppScope`), and Material 3 light/dark themes.
+Added working role selection, 5-tab navigation shell, Teacher and Parent dashboards, Updates Hub (Homework, Notices, Progress Remarks), Attendance marking/view, basic Messaging, and Profile/Settings with demo translation toggle.
+Updated `test/widget_test.dart` for `ClassConnectApp`. `flutter analyze` and `flutter test` have not been run yet and will be verified in GitHub Codespaces after pushing.
+
+---
+
 ## [8655aa7] - 2026-12-24 12:22:00 IST
 
 - **Progression**: `e1e15db` --> `8640414` --> `8655aa7`
