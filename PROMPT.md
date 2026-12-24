@@ -39,7 +39,7 @@ STANDING RULES - apply to every step below:
 - Ask before overwriting any existing file. Show real command output. If a tool is missing,
   say so plainly and continue with what is possible.
 - Never commit secrets or android/local.properties. Never force-push.
-  Never invent test results, screenshots or keylogger logs.
+  Never invent test results or screenshots.
 
 STEP 1 - Audit the template and take a baseline commit
   1. Print the repo tree for Source-Code/, apk/, assets/ and setup/ (files only, no build junk:
@@ -49,7 +49,6 @@ STEP 1 - Audit the template and take a baseline commit
   3. Check the agent wiring exists:
        setup/.agents/skills/commit-progression-changelog-builder/SKILL.md
        setup/AGENTS.md   setup/COMMIT_COMMAND.md   opencode.json
-       setup/keylogger/Windows/logs/.gitkeep
   4. Check git: branch, remote origin, staged files, uncommitted changes.
   5. If anything is missing or uncommitted, report it. Then ask: "Commit these files?"
   Do not change any file in this step. Audit and report only.
@@ -98,17 +97,11 @@ STEP 5 - Release artifacts and final report
      -> copy build/app/outputs/bundle/release/app-release.aab to apk/<app_name>-1.0.0.aab
   4. Report the size of both files. Do NOT commit the .apk/.aab unless I say so - they are
      large build artifacts. Keep apk/README.md only.
-  5. Keylogger check (Windows only - skip and say "unsupported on this OS" elsewhere):
-     run setup\keylogger\Windows\check.ps1
-       NOT BUILT   -> report that klog_main.cpp is source only and build.ps1 needs the
-                      "Desktop development with C++" workload; do not fake it
-       NOT RUNNING -> start it with run.ps1, then check again
-       RUNNING + LOGGING -> confirm the newest file in setup/keylogger/Windows/logs/ is growing
-  6. Ask: "Commit these files?" for the final state, then push.
+  5. Ask: "Commit these files?" for the final state, then push.
 
 FINAL REPORT - list for me:
   app name + package id, files created, commit count and hashes, screenshots saved,
-  analyze/test results, APK path + size, AAB path + size, keylogger status, changelog entries.
+  analyze/test results, APK path + size, AAB path + size, changelog entries.
 ```
 
 ---
@@ -118,7 +111,7 @@ FINAL REPORT - list for me:
 | Folder | Purpose |
 |---|---|
 | `Source-Code/` | The Flutter application. All `flutter` commands run from here. |
-| `setup/` | Project scaffolding: the commit agent (`.agents/`), `AGENTS.md`, `COMMIT_COMMAND.md`, the keylogger. |
+| `setup/` | Project scaffolding: the commit agent (`.agents/`), `AGENTS.md`, `COMMIT_COMMAND.md`. |
 | `apk/` | Release `.apk` / `.aab` copied here at the end. Generated, never hand-edited. |
 | `assets/` | Screenshots in `assets/screenshots/` — the 5–6 development images live here. |
 
@@ -129,10 +122,6 @@ cd Source-Code
 flutter run -d chrome --web-port=8080     # quick preview
 flutter run                                # on a connected Android device
 ```
-
-The keylogger: `cd setup\keylogger\Windows` → `.\build.ps1` → `.\run.ps1` → `.\check.ps1`.
-It writes `logs\YYYY-MM-DD__HH-MM-SS.log`, which the commit agent reads into the
-**Keylogger Report** section of `CHANGELOG.md`.
 
 ## Where the 20+ commits come from
 
@@ -157,5 +146,3 @@ Six milestones also produce the six development screenshots in `assets/screensho
 - Screenshots capture the **whole primary screen**, so keep only Chrome visible before capturing.
 - The `.apk` and `.aab` are built and reported but not committed unless you ask; a 50 MB+ binary
   in Git triggers GitHub's size warning.
-- The keylogger is Windows-only (`.ps1` + MSVC). On another OS the agent reports it as
-  unsupported instead of failing.

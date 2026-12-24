@@ -1,13 +1,13 @@
 ---
 name: commit-progression-changelog-builder
-description: Analyzes staged git changes and the latest log file in setup/keylogger/Windows/logs/, prompts the user for a commit message, commits the staged changes, prepends a progression entry (with 3-4 line Progression Summary and 3-4 line Keylogger Report) to CHANGELOG.md, creates a separate commit for CHANGELOG.md, and pushes both commits to origin.
+description: Analyzes staged git changes, prompts the user for a commit message, commits the staged changes, prepends a progression entry (with a 3-4 line Progression Summary) to CHANGELOG.md, creates a separate commit for CHANGELOG.md, and pushes both commits to origin.
 ---
 
 # Commit Progression Changelog Builder
 
 Portable project-template skill for a two-commit Git progression workflow:
 1. **Primary commit (`<new_commit>`)**: Commits the user's staged changes with their chosen commit message.
-2. **Automatic changelog commit (`<new_changelog_commit>`)**: Prepends a 3–4 line Progression Summary and a 3–4 line Keylogger Report to `CHANGELOG.md` and commits it separately.
+2. **Automatic changelog commit (`<new_changelog_commit>`)**: Prepends a 3–4 line Progression Summary to `CHANGELOG.md` and commits it separately.
 3. **Push to remote**: Pushes both commits to the configured Git remote (`origin`).
 
 Commit chain across runs:
@@ -27,7 +27,6 @@ If nothing is staged, **stop immediately** and ask the user to stage files with 
 ### Step 2: Resolve Previous Hashes & Analyze Changes
 1. Resolve `<old_commit_a>` and `<old_changelog_commit_a>` from `HEAD` (and `HEAD~1` if `HEAD` is a `docs(changelog):` commit).
 2. Inspect `git diff --cached --stat` and `git diff --cached`.
-3. Inspect the newest `.log` file in `setup/keylogger/Windows/logs/` (reconstructing backspaces and line breaks) and compare it against the staged changes.
 
 ### Step 3: Prompt for Commit Message (Required)
 List the staged files briefly and ask:
@@ -54,24 +53,10 @@ Prepend immediately below the `---` divider under `# Changelog`:
 ### Progression Summary
 <3 to 4 simple, plain-English lines summarizing what changed.>
 
-### Keylogger Report
-<3 to 4 simple, plain-English lines comparing the latest .log file in setup/keylogger/Windows/logs/ with the commit.>
-
 ---
 ```
 
 *(If a prior changelog commit `<old_changelog_commit_a>` exists, format Progression as `` `<old_commit_a>` --> `<old_changelog_commit_a>` --> `<new_commit>` ``.)*
-
-You can also run the bundled helper script:
-```bash
-python setup/.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py \
-  --changelog CHANGELOG.md \
-  --from-git \
-  --summary "<3-4 line summary>" \
-  --keylog-comparison "<3-4 line keylogger report>" \
-  --auto-commit \
-  --auto-push
-```
 
 ### Step 6: Create Separate Changelog Commit (`<new_changelog_commit>`)
 ```bash
