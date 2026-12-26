@@ -4,6 +4,20 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e948596] - 2026-12-26 09:58:00 IST
+
+- **Progression**: `bc1e236` --> `ceb5c05` --> `e948596`
+- **Old Commit Hash**: `bc1e236`
+- **New Commit Hash**: `e948596`
+- **Timestamp (IST)**: `2026-12-26 09:58:00 IST`
+- **Commit Message**: `feat(ui): style ClassConnect welcome screen as centered card`
+
+### Progression Summary
+Restyled `Source-Code/lib/screens/welcome_screen.dart` as a centered rounded card on a soft blue-grey background with bold blue `ClassConnect` branding and styled Teacher/Parent demo buttons.
+Preserved all existing widget labels for compatibility with `test/widget_test.dart`.
+
+---
+
 ## [bc1e236] - 2026-12-26 09:48:00 IST
 
 - **Progression**: `80ebfd3` --> `224851c` --> `bc1e236`
