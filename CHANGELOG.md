@@ -4,6 +4,21 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f22d4ec] - 2026-12-26 10:50:00 IST
+
+- **Progression**: `8ba8477` --> `54e0664` --> `f22d4ec`
+- **Old Commit Hash**: `8ba8477`
+- **New Commit Hash**: `f22d4ec`
+- **Timestamp (IST)**: `2026-12-26 10:50:00 IST`
+- **Commit Message**: `feat(ui): add responsive NavigationRail, login screen, Telugu support, and logout`
+
+### Progression Summary
+Upgraded `AppTheme` to the Material 3 educational palette (Primary Blue `#1D4ED8`, Light Blue `#38BDF8`, Soft Yellow `#FACC15`, Dark Navy `#0F172A`, rounded cards & inputs).
+Made `AppShell` responsive with `NavigationBar` on mobile and `NavigationRail` on web/desktop (`>= 800px`).
+Added `LoginScreen` (form validation, demo sign-in), **Telugu** (`te`) to `SeedData.languages`, and a working **Logout** button in `ProfileSettingsScreen`.
+
+---
+
 ## [8ba8477] - 2026-12-26 10:36:00 IST
 
 - **Progression**: `e948596` --> `a826139` --> `8ba8477`
