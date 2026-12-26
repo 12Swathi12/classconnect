@@ -4,6 +4,20 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c304ff0] - 2026-12-26 11:20:00 IST
+
+- **Progression**: `f22d4ec` --> `215fb79` --> `c304ff0`
+- **Old Commit Hash**: `f22d4ec`
+- **New Commit Hash**: `c304ff0`
+- **Timestamp (IST)**: `2026-12-26 11:20:00 IST`
+- **Commit Message**: `feat(dashboard): add Search and Meeting Requests quick actions on Home`
+
+### Progression Summary
+Added **Global Search** and **Meeting Requests** icon buttons in the `AppBar` and quick-action buttons on both `TeacherDashboardScreen` and `ParentDashboardScreen`.
+Replaced the `Notices` stat tile on the Teacher Dashboard with live `Pending Meetings` count so new features are immediately visible from Home.
+
+---
+
 ## [f22d4ec] - 2026-12-26 10:50:00 IST
 
 - **Progression**: `8ba8477` --> `54e0664` --> `f22d4ec`
