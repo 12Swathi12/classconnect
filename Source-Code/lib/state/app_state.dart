@@ -203,6 +203,46 @@ class AppState extends ChangeNotifier {
     );
     notifyListeners();
   }
+
+  /// Creates a new parent-teacher meeting request.
+  void addMeetingRequest({
+    required String topic,
+    required DateTime requestedDateTime,
+    String notes = '',
+  }) {
+    _meetings.insert(
+      0,
+      MeetingRequest(
+        id: 'mr_${DateTime.now().microsecondsSinceEpoch}',
+        parentId: SeedData.parents.first.id,
+        teacherId: SeedData.teacher.id,
+        studentId: SeedData.students.first.id,
+        requestedDateTime: requestedDateTime,
+        topic: topic.trim(),
+        status: MeetingRequestStatus.pending,
+        notes: notes.trim(),
+      ),
+    );
+    notifyListeners();
+  }
+
+  /// Updates the status of an existing meeting request.
+  void updateMeetingStatus(String id, MeetingRequestStatus status) {
+    final index = _meetings.indexWhere((m) => m.id == id);
+    if (index == -1) return;
+    final current = _meetings[index];
+    _meetings[index] = MeetingRequest(
+      id: current.id,
+      parentId: current.parentId,
+      teacherId: current.teacherId,
+      studentId: current.studentId,
+      requestedDateTime: current.requestedDateTime,
+      topic: current.topic,
+      status: status,
+      notes: current.notes,
+    );
+    notifyListeners();
+  }
 }
 
 /// InheritedNotifier wrapper exposing [AppState] down the widget tree.

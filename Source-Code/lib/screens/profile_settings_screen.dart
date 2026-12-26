@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/seed_data.dart';
 import '../state/app_state.dart';
+import 'meeting_requests_screen.dart';
+import 'search_history_screen.dart';
 
 /// Screen for user profile, theme mode, and app settings.
 class ProfileSettingsScreen extends StatelessWidget {
@@ -67,6 +69,35 @@ class ProfileSettingsScreen extends StatelessWidget {
                 onSelected: (_) => state.setPreferredLanguageCode(lang.code),
               );
             }).toList(),
+          ),
+          const SizedBox(height: 20),
+          Text('More Tools', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.event_available_outlined),
+              title: const Text('Meeting Requests'),
+              subtitle: const Text('Request, approve, or reschedule meetings'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const MeetingRequestsScreen(),
+                ),
+              ),
+            ),
+          ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.search),
+              title: const Text('Search History'),
+              subtitle: const Text('Search homework, notices, remarks, and messages'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SearchHistoryScreen(),
+                ),
+              ),
+            ),
           ),
         ],
       ),
