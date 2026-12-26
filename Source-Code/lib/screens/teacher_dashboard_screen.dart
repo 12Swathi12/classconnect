@@ -5,6 +5,8 @@ import '../models/attendance_record.dart';
 import '../state/app_state.dart';
 import '../widgets/role_badge.dart';
 import '../widgets/summary_stat_card.dart';
+import 'meeting_requests_screen.dart';
+import 'search_history_screen.dart';
 
 /// Dashboard screen for the Teacher role.
 class TeacherDashboardScreen extends StatelessWidget {
@@ -17,12 +19,33 @@ class TeacherDashboardScreen extends StatelessWidget {
     final presentCount = state.attendance
         .where((a) => a.status == AttendanceStatus.present)
         .length;
+    final pendingMeetings = state.meetings
+        .where((m) => m.status.name == 'pending')
+        .length;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('ClassConnect'),
-        actions: const <Widget>[
-          Padding(
+        actions: <Widget>[
+          IconButton(
+            tooltip: 'Search History',
+            icon: const Icon(Icons.search),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const SearchHistoryScreen(),
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Meeting Requests',
+            icon: const Icon(Icons.event_available_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const MeetingRequestsScreen(),
+              ),
+            ),
+          ),
+          const Padding(
             padding: EdgeInsets.only(right: 12),
             child: RoleBadge(label: 'Teacher'),
           ),
@@ -63,9 +86,9 @@ class TeacherDashboardScreen extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 child: SummaryStatCard(
-                  title: 'Notices',
-                  value: '${state.notices.length}',
-                  icon: Icons.campaign_outlined,
+                  title: 'Pending Meetings',
+                  value: '$pendingMeetings',
+                  icon: Icons.event_available_outlined,
                 ),
               ),
               const SizedBox(width: 8),
@@ -75,6 +98,31 @@ class TeacherDashboardScreen extends StatelessWidget {
                   value: '${state.messages.length}',
                   icon: Icons.chat_bubble_outline,
                 ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: <Widget>[
+              FilledButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const MeetingRequestsScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.event_available_outlined),
+                label: Text('Meeting Requests ($pendingMeetings)'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const SearchHistoryScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.search),
+                label: const Text('Global Search'),
               ),
             ],
           ),

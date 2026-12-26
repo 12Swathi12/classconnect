@@ -4,6 +4,8 @@ import '../data/seed_data.dart';
 import '../state/app_state.dart';
 import '../widgets/role_badge.dart';
 import '../widgets/summary_stat_card.dart';
+import 'meeting_requests_screen.dart';
+import 'search_history_screen.dart';
 
 /// Dashboard screen for the Parent role.
 class ParentDashboardScreen extends StatelessWidget {
@@ -21,8 +23,26 @@ class ParentDashboardScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('ClassConnect'),
-        actions: const <Widget>[
-          Padding(
+        actions: <Widget>[
+          IconButton(
+            tooltip: 'Search History',
+            icon: const Icon(Icons.search),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const SearchHistoryScreen(),
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Request Meeting',
+            icon: const Icon(Icons.event_available_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const MeetingRequestsScreen(),
+              ),
+            ),
+          ),
+          const Padding(
             padding: EdgeInsets.only(right: 12),
             child: RoleBadge(label: 'Parent'),
           ),
@@ -55,6 +75,31 @@ class ParentDashboardScreen extends StatelessWidget {
                   value: '${state.homework.where((h) => !h.isCompleted).length}',
                   icon: Icons.menu_book_outlined,
                 ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: <Widget>[
+              FilledButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const MeetingRequestsScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.event_available_outlined),
+                label: const Text('Request Meeting'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const SearchHistoryScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.search),
+                label: const Text('Search History'),
               ),
             ],
           ),
