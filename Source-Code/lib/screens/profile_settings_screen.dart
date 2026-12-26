@@ -4,6 +4,7 @@ import '../data/seed_data.dart';
 import '../state/app_state.dart';
 import 'meeting_requests_screen.dart';
 import 'search_history_screen.dart';
+import 'welcome_screen.dart';
 
 /// Screen for user profile, theme mode, and app settings.
 class ProfileSettingsScreen extends StatelessWidget {
@@ -98,6 +99,17 @@ class ProfileSettingsScreen extends StatelessWidget {
                 ),
               ),
             ),
+          ),
+          const SizedBox(height: 20),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute<void>(builder: (_) => const WelcomeScreen()),
+                (_) => false,
+              );
+            },
+            icon: const Icon(Icons.logout),
+            label: const Text('Logout'),
           ),
         ],
       ),

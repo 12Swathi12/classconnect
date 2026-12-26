@@ -8,7 +8,7 @@ import '../screens/teacher_dashboard_screen.dart';
 import '../screens/updates_hub_screen.dart';
 import '../state/app_state.dart';
 
-/// Shared 5-tab navigation shell for Teacher and Parent views.
+/// Responsive navigation shell: NavigationBar on mobile, NavigationRail on web/desktop.
 class AppShell extends StatefulWidget {
   /// Creates an [AppShell].
   const AppShell({this.initialIndex = 0, super.key});
@@ -31,6 +31,8 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
+    final isWide = MediaQuery.sizeOf(context).width >= 800;
+
     final pages = <Widget>[
       state.isTeacher
           ? const TeacherDashboardScreen()
@@ -40,6 +42,60 @@ class _AppShellState extends State<AppShell> {
       const MessagingScreen(),
       const ProfileSettingsScreen(),
     ];
+
+    if (isWide) {
+      return Scaffold(
+        body: Row(
+          children: <Widget>[
+            NavigationRail(
+              selectedIndex: _selectedIndex,
+              onDestinationSelected: (index) =>
+                  setState(() => _selectedIndex = index),
+              labelType: NavigationRailLabelType.all,
+              leading: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Icon(
+                  Icons.school_rounded,
+                  size: 32,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              destinations: const <NavigationRailDestination>[
+                NavigationRailDestination(
+                  icon: Icon(Icons.home_outlined),
+                  selectedIcon: Icon(Icons.home),
+                  label: Text('Home'),
+                ),
+                NavigationRailDestination(
+                  icon: Icon(Icons.campaign_outlined),
+                  selectedIcon: Icon(Icons.campaign),
+                  label: Text('Updates'),
+                ),
+                NavigationRailDestination(
+                  icon: Icon(Icons.fact_check_outlined),
+                  selectedIcon: Icon(Icons.fact_check),
+                  label: Text('Attendance'),
+                ),
+                NavigationRailDestination(
+                  icon: Icon(Icons.chat_bubble_outline),
+                  selectedIcon: Icon(Icons.chat_bubble),
+                  label: Text('Messages'),
+                ),
+                NavigationRailDestination(
+                  icon: Icon(Icons.person_outline),
+                  selectedIcon: Icon(Icons.person),
+                  label: Text('Profile'),
+                ),
+              ],
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(
+              child: IndexedStack(index: _selectedIndex, children: pages),
+            ),
+          ],
+        ),
+      );
+    }
 
     return Scaffold(
       body: IndexedStack(index: _selectedIndex, children: pages),

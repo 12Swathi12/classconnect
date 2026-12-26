@@ -14,7 +14,7 @@ import '../models/teacher.dart';
 class SeedData {
   SeedData._();
 
-  /// Supported demonstration languages.
+  /// Supported demonstration languages (English, Tamil, Hindi, Telugu, Spanish, Kannada).
   static const List<LanguagePreference> languages = <LanguagePreference>[
     LanguagePreference(
       code: 'en',
@@ -22,10 +22,11 @@ class SeedData {
       nativeName: 'English',
       isDefault: true,
     ),
-    LanguagePreference(code: 'hi', displayName: 'Hindi', nativeName: 'हिन्दी'),
-    LanguagePreference(code: 'es', displayName: 'Spanish', nativeName: 'Español'),
     LanguagePreference(code: 'ta', displayName: 'Tamil', nativeName: 'தமிழ்'),
+    LanguagePreference(code: 'hi', displayName: 'Hindi', nativeName: 'हिन्दी'),
+    LanguagePreference(code: 'te', displayName: 'Telugu', nativeName: 'తెలుగు'),
     LanguagePreference(code: 'kn', displayName: 'Kannada', nativeName: 'ಕನ್ನಡ'),
+    LanguagePreference(code: 'es', displayName: 'Spanish', nativeName: 'Español'),
   ];
 
   static const Teacher teacher = Teacher(
