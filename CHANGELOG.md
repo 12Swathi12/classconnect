@@ -4,6 +4,20 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bc1e236] - 2026-12-26 09:48:00 IST
+
+- **Progression**: `80ebfd3` --> `224851c` --> `bc1e236`
+- **Old Commit Hash**: `80ebfd3`
+- **New Commit Hash**: `bc1e236`
+- **Timestamp (IST)**: `2026-12-26 09:48:00 IST`
+- **Commit Message**: `ci: deploy ClassConnect Flutter Web to GitHub Pages`
+
+### Progression Summary
+Added `.github/workflows/deploy-web.yml` to automatically install dependencies, analyze, test, build Flutter Web (`--base-href "/classconnect/"`), and deploy `Source-Code/build/web` to GitHub Pages on push to `main`.
+Configured GitHub Pages permissions and `workflow_dispatch` for manual re-runs.
+
+---
+
 ## [80ebfd3] - 2026-12-24 12:48:00 IST
 
 - **Progression**: `8655aa7` --> `827eaf4` --> `80ebfd3`
