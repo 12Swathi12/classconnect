@@ -4,6 +4,19 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ae0837c] - 2026-12-28 11:32:00 IST
+
+- **Progression**: `f46f875` --> `fa75824` --> `ae0837c`
+- **Old Commit Hash**: `f46f875`
+- **New Commit Hash**: `ae0837c`
+- **Timestamp (IST)**: `2026-12-28 11:32:00 IST`
+- **Commit Message**: `docs(apk): add direct GitHub Releases APK download link`
+
+### Progression Summary
+Updated `apk/README.md` with the direct GitHub Releases download link (`releases/tag/latest-apk`), GitHub Actions build status link, and live GitHub Pages web preview link.
+
+---
+
 ## [f46f875] - 2026-12-28 11:23:00 IST
 
 - **Progression**: `c304ff0` --> `17d4143` --> `f46f875`
