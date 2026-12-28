@@ -1,6 +1,16 @@
 # apk/
 
-Release APKs are copied here after a build. Generated artifacts — do not edit by hand.
+## Download ClassConnect Android APK
+
+- **Latest Release APK (Direct Download):** https://github.com/12Swathi12/classconnect/releases/tag/latest-apk
+- **Build Status (GitHub Actions):** https://github.com/12Swathi12/classconnect/actions
+- **Live Web Preview:** https://12swathi12.github.io/classconnect/
+
+---
+
+Release APKs are built automatically by `.github/workflows/build-apk.yml` and published to **GitHub Releases** (instead of committing large binaries to Git).
+
+To build locally:
 
 ```powershell
 cd ..\Source-Code
