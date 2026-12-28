@@ -4,6 +4,20 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f46f875] - 2026-12-28 11:23:00 IST
+
+- **Progression**: `c304ff0` --> `17d4143` --> `f46f875`
+- **Old Commit Hash**: `c304ff0`
+- **New Commit Hash**: `f46f875`
+- **Timestamp (IST)**: `2026-12-28 11:23:00 IST`
+- **Commit Message**: `ci: build and publish ClassConnect Android APK release`
+
+### Progression Summary
+Added `.github/workflows/build-apk.yml` to build `Source-Code/build/app/outputs/flutter-apk/app-release.apk` with Java 17 and Flutter stable on GitHub Actions.
+Configured artifact upload (`classconnect-release-apk`) and automatic GitHub Releases publishing under tag `latest-apk` for a separate direct APK download link.
+
+---
+
 ## [c304ff0] - 2026-12-26 11:20:00 IST
 
 - **Progression**: `f22d4ec` --> `215fb79` --> `c304ff0`
